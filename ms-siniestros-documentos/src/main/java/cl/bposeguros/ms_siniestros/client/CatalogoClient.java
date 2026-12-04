@@ -2,6 +2,7 @@ package cl.bposeguros.ms_siniestros.client;
 
 import cl.bposeguros.ms_siniestros.dto.CompaniaDTO;
 import cl.bposeguros.ms_siniestros.dto.TipoSiniestroDTO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -11,14 +12,18 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Mono;
 
-//Se comunica con ms-catalogos (puerto 8082)
 @Component
 public class CatalogoClient {
 
     private final WebClient webClient;
 
-    public CatalogoClient(@Value("${ms.catalogos.url}") String url) {
-        this.webClient = WebClient.builder().baseUrl(url).build();
+    @Autowired
+    public CatalogoClient(WebClient.Builder constructor, @Value("${ms.catalogos.url}") String url) {
+        this.webClient = constructor.clone().baseUrl(url).build();
+    }
+
+    public CatalogoClient(String url) {
+        this(WebClient.builder(), url);
     }
 
     

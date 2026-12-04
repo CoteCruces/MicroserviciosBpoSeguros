@@ -1,6 +1,7 @@
 package cl.bposeguros.ms_siniestros.client;
 
 import cl.bposeguros.ms_siniestros.dto.UsuarioDTO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -12,14 +13,18 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 
-//Habla con ms-usuarios (puerto 8081)
 @Component
 public class UsuarioClient {
 
     private final WebClient webClient;
 
-    public UsuarioClient(@Value("${ms.usuarios.url}") String url) {
-        this.webClient = WebClient.builder().baseUrl(url).build();
+    @Autowired
+    public UsuarioClient(WebClient.Builder constructor, @Value("${ms.usuarios.url}") String url) {
+        this.webClient = constructor.clone().baseUrl(url).build();
+    }
+
+    public UsuarioClient(String url) {
+        this(WebClient.builder(), url);
     }
 
     

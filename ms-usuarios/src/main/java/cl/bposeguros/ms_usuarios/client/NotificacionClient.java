@@ -1,6 +1,7 @@
 package cl.bposeguros.ms_usuarios.client;
 
 import cl.bposeguros.ms_usuarios.dto.ClaveTemporalRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -19,8 +20,16 @@ public class NotificacionClient {
 
     private final WebClient webClient;
 
-    public NotificacionClient(@Value("${ms.notificaciones.url}") String url) {
-        this.webClient = WebClient.builder().baseUrl(url).build();
+    // Spring usa este constructor: recibe el WebClient.Builder con @LoadBalanced (ver WebClientConfig),
+    // por eso la url puede ser "http://ms-notificaciones" y Eureka dice donde esta.
+    @Autowired
+    public NotificacionClient(WebClient.Builder constructor, @Value("${ms.notificaciones.url}") String url) {
+        this.webClient = constructor.clone().baseUrl(url).build();
+    }
+
+    // Este constructor lo usan solo las pruebas: un WebClient normal que apunta a un servidor de prueba.
+    public NotificacionClient(String url) {
+        this(WebClient.builder(), url);
     }
 
     
