@@ -1,0 +1,7 @@
+# Archivos que NUNCA se suben a GitHub (se generan solos al compilar o al usar la app)
+target/
+uploads/
+.idea/
+*.iml
+.vscode/
+HELP.md
