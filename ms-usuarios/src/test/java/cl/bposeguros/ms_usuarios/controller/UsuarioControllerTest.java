@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -132,6 +133,14 @@ class UsuarioControllerTest {
         when(usuarioService.subirAvatar(eq(1L), any())).thenReturn(camila);
 
         mvc.perform(multipart("/api/usuarios/1/avatar").file("archivo", new byte[]{1})).andExpect(status().isOk());
+    }
+
+    @Test
+    void deleteAvatar_quitaLaFoto() throws Exception {
+        when(usuarioService.quitarAvatar(1L)).thenReturn(camila);
+
+        mvc.perform(delete("/api/usuarios/1/avatar")).andExpect(status().isOk());
+        verify(usuarioService).quitarAvatar(1L);
     }
 
     @Test

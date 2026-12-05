@@ -246,6 +246,19 @@ public class UsuarioService {
         return aRespuesta(guardado);
     }
 
+    // Quitar la foto: se borra el archivo de la carpeta uploads/avatares y la columna avatar queda vacia.
+    @Transactional
+    public UsuarioResponse quitarAvatar(Long id) {
+        Usuario usuario = buscar(id);
+        String anterior = usuario.getAvatar();
+
+        usuario.setAvatar(null);
+        Usuario guardado = usuarioRepository.save(usuario);
+
+        almacenamientoService.eliminar(anterior);
+        return aRespuesta(guardado);
+    }
+
     public byte[] obtenerAvatar(Long id) {
         Usuario usuario = buscar(id);
         if (usuario.getAvatar() == null) {

@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -89,6 +90,11 @@ public class UsuarioController {
     @PostMapping(value = "/{id}/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public UsuarioResponse subirAvatar(@PathVariable Long id, @RequestParam("archivo") MultipartFile archivo) {
         return usuarioService.subirAvatar(id, archivo);
+    }
+
+    @DeleteMapping("/{id}/avatar")
+    public UsuarioResponse quitarAvatar(@PathVariable Long id) {
+        return usuarioService.quitarAvatar(id);
     }
 
     @GetMapping("/{id}/avatar")

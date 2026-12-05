@@ -440,6 +440,18 @@ class UsuarioServiceTest {
     }
 
     @Test
+    void quitarAvatar_borraElArchivoYDejaLaUrlVacia() {
+        Usuario u = usuario(1L, 1L);
+        u.setAvatar("vieja.jpg");
+        existe(u);
+
+        UsuarioResponse r = service.quitarAvatar(1L);
+
+        assertNull(r.avatarUrl());
+        verify(almacenamientoService).eliminar("vieja.jpg");
+    }
+
+    @Test
     void obtenerAvatar_sinFoto_lanza404() {
         existe(usuario(1L, 1L));
 
